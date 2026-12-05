@@ -1,15 +1,12 @@
 import React from "react";
 import {Col, Container, Row} from "react-bootstrap";
 import {FaEnvelope, FaLinkedinIn} from "react-icons/fa";
-import {hasDownloadedCv} from "../data/optionalData";
+import {CV_PATH} from "../data/resumeData";
 
 // todo сделать через медиасайз
 function Footer() {
     const date = new Date();
     const year = date.getFullYear();
-
-    // The downloaded CV is preferred, the committed one is the fallback.
-    const myCvLink = hasDownloadedCv() ? "/cv/Roman_Surkov_CV_updated.pdf" : "/cv/Roman_Surkov_Cv.pdf";
 
     return (
         <Container fluid className="footer">
@@ -45,7 +42,7 @@ function Footer() {
 
                         <li className="social-icons" key={'s4'}>
                             <a
-                                href={myCvLink}
+                                href={CV_PATH}
                                 download={"Roman_Surkov_CV.pdf"}
                                 target="_blank"
                                 rel="noreferrer"

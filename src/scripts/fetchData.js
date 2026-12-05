@@ -1,201 +1,137 @@
+// Pulls the resume data, icons, project screenshots and CV from the single
+// source of truth: https://github.com/s-rb/s-rb
+//
+// Only raw.githubusercontent.com is used, so there is no API rate limit and
+// no token is needed. Every download overwrites the local copy, which keeps
+// the site in sync with the source repository. Missing files are reported but
+// never break the build: the app falls back to the committed data in src/data.
+//
+// NOTE: keep the canonical copy of this file in s-rb/s-rb/scripts so both
+// sites download the same layout.
 const fetch = require("node-fetch");
-const yaml = require("js-yaml");
 const fs = require("fs");
 const path = require("path");
+const yaml = require("js-yaml");
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const USER_AGENT = "portfolio-front-data-fetcher";
+const SOURCE_REPO = "s-rb/s-rb";
+const SOURCE_BRANCH = "main";
+const RAW_BASE = `https://raw.githubusercontent.com/${SOURCE_REPO}/${SOURCE_BRANCH}`;
 
-const DATA_URL = "https://raw.githubusercontent.com/s-rb/site/refs/heads/master/_data/cv_data.yml";
-const OUTPUT_PATH = path.resolve(__dirname, "../data/fetchedWorkExperience.json");
+const DATA_DIR = path.resolve(__dirname, "../data");
+const PUBLIC_DIR = path.resolve(__dirname, "../../public");
 
-const PROJECTS_DATA_URL = "https://raw.githubusercontent.com/s-rb/site/refs/heads/master/_data/projects.yml";
-const PROJECTS_OUTPUT_PATH = path.resolve(__dirname, "../data/fetchedProjects.json");
-const PROJECT_IMAGES_API_URL = "https://api.github.com/repos/s-rb/site/contents/assets/images/projects";
-const PROJECT_IMAGES_OUTPUT_DIR = path.resolve(__dirname, "../../public/assets/images/projects");
+const DATA_FILES = [
+    {remote: "_data/cv_data.yml", output: "fetchedWorkExperience.json"},
+    {remote: "_data/projects.yml", output: "fetchedProjects.json"},
+    {remote: "_data/tech-stack.yml", output: "fetchedTechStack.json"},
+    {remote: "_data/rus/cv_data.yml", output: "fetchedWorkExperience.ru.json"},
+    {remote: "_data/rus/projects.yml", output: "fetchedProjects.ru.json"},
+];
 
-const TECH_STACK_URL = "https://raw.githubusercontent.com/s-rb/site/refs/heads/master/_data/tech-stack.yml";
-const TECH_STACK_OUTPUT_PATH = path.resolve(__dirname, "../data/fetchedTechStack.json");
-const ICONS_API_URL = "https://api.github.com/repos/s-rb/site/contents/assets/images/icons";
-const ICONS_OUTPUT_DIR = path.resolve(__dirname, "../../public/assets/images/icons");
+const ICONS_DIR = path.join(PUBLIC_DIR, "assets/images/icons");
+const PROJECTS_DIR = path.join(PUBLIC_DIR, "assets/images/projects");
+const CV_OUTPUT = path.join(PUBLIC_DIR, "cv/Roman_Surkov_CV.pdf");
+const CV_REMOTE = "cv/Roman_Surkov_CV.pdf";
 
-const CV_URL = "https://github.com/s-rb/site/raw/master/assets/files/cv.pdf";
-const CV_OUTPUT_PATH = path.resolve(__dirname, "../../public/cv/Roman_Surkov_CV_updated.pdf");
-const TEMP_CV_OUTPUT_PATH = path.resolve(__dirname, "../data/Roman_Surkov_CV_updated.pdf");
-const DEFAULT_CV_PATH = path.resolve(__dirname, "../../public/cv/Roman_Surkov_CV.pdf");
+const DOWNLOAD_CONCURRENCY = 6;
 
-async function fetchData() {
+const rawUrl = (remotePath) => `${RAW_BASE}/${remotePath}`;
+
+const ensureDir = (dir) => {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, {recursive: true});
+};
+
+async function fetchText(remotePath) {
+    const response = await fetch(rawUrl(remotePath));
+    if (!response.ok) throw new Error(`${remotePath}: HTTP ${response.status}`);
+    return response.text();
+}
+
+async function fetchBuffer(remotePath) {
+    const response = await fetch(rawUrl(remotePath));
+    if (!response.ok) throw new Error(`${remotePath}: HTTP ${response.status}`);
+    return response.buffer();
+}
+
+async function syncDataFile({remote, output}) {
     try {
-        const response = await fetch(DATA_URL);
-        if (!response.ok) throw new Error("Failed to fetch data");
-
-        // Загружаем текст и парсим YAML в JavaScript объект
-        const text = await response.text();
-        const parsedData = yaml.load(text);
-
-        // Сохраняем весь объект как есть, без изменений
-        fs.writeFileSync(OUTPUT_PATH, JSON.stringify(parsedData, null, 2));
-        console.log("Data successfully fetched and saved to:", OUTPUT_PATH);
+        const text = await fetchText(remote);
+        const parsed = yaml.load(text);
+        if (!parsed) throw new Error(`empty file`);
+        fs.writeFileSync(path.join(DATA_DIR, output), JSON.stringify(parsed, null, 2) + "\n");
+        console.log(`${output} <- ${remote}`);
+        return parsed;
     } catch (error) {
-        console.log("Using default local data due to fetch error:", error.message);
+        console.warn(`Skipped ${remote}: ${error.message}`);
+        return null;
     }
 }
 
-async function fetchProjects() {
-    try {
-        const response = await fetch(PROJECTS_DATA_URL);
-        if (!response.ok) throw new Error("Failed to fetch data");
+// Downloads only the assets that are referenced by the data files, so a new
+// entry in YAML is enough to publish it. Existing files are refreshed, which
+// keeps a deleted or replaced asset in sync too.
+async function syncAssets(fileNames, subDir, remoteDir) {
+    const targets = [...new Set(fileNames.filter(Boolean))];
+    if (targets.length === 0) return;
 
-        // Загружаем текст и парсим YAML в JavaScript объект
-        const text = await response.text();
-        const parsedData = yaml.load(text);
+    ensureDir(subDir);
+    let index = 0;
 
-        // Сохраняем весь объект как есть, без изменений
-        fs.writeFileSync(PROJECTS_OUTPUT_PATH, JSON.stringify(parsedData, null, 2));
-        console.log("Data successfully fetched and saved to:", PROJECTS_OUTPUT_PATH);
-    } catch (error) {
-        console.log("Using default local data due to fetch error:", error.message);
-    }
-}
-
-async function fetchTechStack() {
-    try {
-        const response = await fetch(TECH_STACK_URL);
-        if (!response.ok) throw new Error("Failed to fetch data");
-
-        // Загружаем текст и парсим YAML в JavaScript объект
-        const text = await response.text();
-        const parsedData = yaml.load(text);
-
-        // Сохраняем весь объект как есть, без изменений
-        fs.writeFileSync(TECH_STACK_OUTPUT_PATH, JSON.stringify(parsedData, null, 2));
-        console.log("Data successfully fetched and saved to:", TECH_STACK_OUTPUT_PATH);
-    } catch (error) {
-        console.log("Using default local data due to fetch error:", error.message);
-    }
-}
-
-// Функция для скачивания всех иконок из папки на GitHub
-async function fetchIcons() {
-    try {
-        // Запрос к GitHub API для получения списка файлов
-        const response = await fetch(ICONS_API_URL, {
-            headers: { "Accept": "application/vnd.github.v3+json", "User-Agent": USER_AGENT } // Указываем API-версию
-        });
-        if (!response.ok) throw new Error("Failed to fetch icons list from GitHub");
-
-        const files = await response.json();
-
-        // Проверяем, существует ли директория ICONS_OUTPUT_DIR, если нет - создаем её
-        if (!fs.existsSync(ICONS_OUTPUT_DIR)) fs.mkdirSync(ICONS_OUTPUT_DIR, { recursive: true });
-
-        // Скачиваем каждый файл, если он не существует
-        for (const file of files) {
+    const worker = async () => {
+        while (index < targets.length) {
+            const name = targets[index++];
             try {
-                let downloaded = false;
-                if (file.type === "file" && file.download_url) {
-                    const iconPath = path.join(ICONS_OUTPUT_DIR, file.name);
-
-                    // Проверяем, существует ли файл с таким именем
-                    if (fs.existsSync(iconPath)) {
-                        console.log(`Icon ${file.name} already exists, skipping download.`);
-                        continue;
-                    }
-
-                    // Если файла нет, скачиваем его
-                    const iconResponse = await fetch(file.download_url);
-                    if (!iconResponse.ok) throw new Error(`Failed to download icon: ${file.name}`);
-
-                    const iconBuffer = await iconResponse.buffer();
-                    fs.writeFileSync(iconPath, iconBuffer);
-                    console.log(`Icon ${file.name} saved to:`, iconPath);
-                    downloaded = true;
-                }
-                if (downloaded) await sleep(1000);
-            } catch (ex) {
-                console.error("Error fetching image: ", ex.message)
+                const buffer = await fetchBuffer(`${remoteDir}/${name}`);
+                fs.writeFileSync(path.join(subDir, name), buffer);
+                console.log(`${name} <- ${remoteDir}`);
+            } catch (error) {
+                console.warn(`Skipped asset ${name}: ${error.message}`);
             }
         }
-    } catch (error) {
-        console.log("Error fetching icons:", error.message);
-    }
+    };
+
+    await Promise.all(Array.from({length: DOWNLOAD_CONCURRENCY}, worker));
 }
 
-// Функция для скачивания всех иконок из папки на GitHub
-async function fetchProjectImages() {
+async function syncCv() {
     try {
-        // Запрос к GitHub API для получения списка файлов
-        const response = await fetch(PROJECT_IMAGES_API_URL, {
-            headers: { "Accept": "application/vnd.github.v3+json", "User-Agent": USER_AGENT } // Указываем API-версию
-        });
-        if (!response.ok) throw new Error("Failed to fetch icons list from GitHub");
-
-        const files = await response.json();
-
-        // Проверяем, существует ли директория PROJECT_IMAGES_OUTPUT_DIR, если нет - создаем её
-        if (!fs.existsSync(PROJECT_IMAGES_OUTPUT_DIR)) fs.mkdirSync(PROJECT_IMAGES_OUTPUT_DIR, { recursive: true });
-
-        // Скачиваем каждый файл, если он не существует
-        for (const file of files) {
-            try {
-                let downloaded = false;
-                if (file.type === "file" && file.download_url) {
-                    const iconPath = path.join(PROJECT_IMAGES_OUTPUT_DIR, file.name);
-
-                    // Проверяем, существует ли файл с таким именем
-                    if (fs.existsSync(iconPath)) {
-                        console.log(`Icon ${file.name} already exists, skipping download.`);
-                        continue;
-                    }
-
-                    // Если файла нет, скачиваем его
-                    const iconResponse = await fetch(file.download_url);
-                    if (!iconResponse.ok) throw new Error(`Failed to download icon: ${file.name}`);
-
-                    const iconBuffer = await iconResponse.buffer();
-                    fs.writeFileSync(iconPath, iconBuffer);
-                    console.log(`Icon ${file.name} saved to:`, iconPath);
-                    downloaded = true;
-                }
-                if (downloaded) await sleep(1000);
-            } catch (ex) {
-                console.error("Error fetching image: ", ex.message)
-            }
-        }
+        ensureDir(path.dirname(CV_OUTPUT));
+        const buffer = await fetchBuffer(CV_REMOTE);
+        fs.writeFileSync(CV_OUTPUT, buffer);
+        console.log(`${path.basename(CV_OUTPUT)} <- ${CV_REMOTE}`);
     } catch (error) {
-        console.log("Error fetching icons:", error.message);
+        console.warn(`Skipped CV: ${error.message}`);
     }
 }
 
-// Основная функция загрузки PDF с проверкой существования файла
-async function fetchCV() {
-    try {
-        // Запрос на скачивание CV
-        const response = await fetch(CV_URL);
-        if (!response.ok) throw new Error("Failed to download CV");
+async function main() {
+    ensureDir(DATA_DIR);
 
-        // Сохранение файла, если скачивание прошло успешно
-        const cvBuffer = await response.buffer();
-        fs.writeFileSync(CV_OUTPUT_PATH, cvBuffer);
-        fs.writeFileSync(TEMP_CV_OUTPUT_PATH, cvBuffer);
-        console.log("CV file successfully downloaded and saved to:", CV_OUTPUT_PATH);
-    } catch (error) {
-        console.log("Error downloading CV. Using default CV file:", DEFAULT_CV_PATH);
+    const cvData = await syncDataFile(DATA_FILES[0]);
+    const projects = await syncDataFile(DATA_FILES[1]);
+    const techStack = await syncDataFile(DATA_FILES[2]);
+
+    // Russian data is stored next to the English one and is not used by the
+    // UI yet, but it is synced so both variants stay in one place.
+    await syncDataFile(DATA_FILES[3]);
+    await syncDataFile(DATA_FILES[4]);
+
+    const projectImages = (projects || []).map((p) => p.image && path.basename(p.image));
+    await syncAssets(projectImages, PROJECTS_DIR, "assets/images/projects");
+
+    const stack = techStack || {};
+    const iconFiles = [...(stack.primary || []), ...(stack.secondary || []), ...(stack.hobby || [])]
+        .map((item) => item.icon);
+    await syncAssets(iconFiles, ICONS_DIR, "assets/images/icons");
+
+    await syncCv();
+
+    if (!cvData) {
+        console.warn("Resume data was not downloaded, the site keeps the committed copy.");
     }
 }
 
-async function fetchAll() {
-    await fetchData();
-    await sleep(1000);
-    await fetchTechStack();
-    await sleep(1000);
-    await fetchIcons();
-    await sleep(1000);
-    await fetchProjects();
-    await sleep(1000);
-    await fetchProjectImages();
-    await sleep(1000);
-    await fetchCV();
-}
-
-fetchAll();
+main().catch((error) => {
+    console.error("Data sync failed:", error);
+    process.exitCode = 1;
+});

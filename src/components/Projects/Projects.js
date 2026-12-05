@@ -2,13 +2,10 @@ import React from "react";
 import {Col, Container, Row} from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
-import defaultProjectsData from "../../data/projectsData.json";
-import {loadOptionalJson} from "../../data/optionalData";
+import {projectsData} from "../../data/resumeData";
 
 // todo Сделать всплывающее описание по нажатию или наведению
 function Projects() {
-    const projectsData = loadOptionalJson("fetchedProjects.json", defaultProjectsData);
-
     return (
         <Container fluid className="project-section">
             <Particle/>

@@ -1,0 +1,224 @@
+[
+  {
+    "name": "Jeeker - AI Job Seeker",
+    "link": "https://jeeker.one",
+    "image": "assets/images/projects/JeekerScreenshot.png",
+    "description": "Jeeker is a full-stack AI-powered job search automation platform. Users can define search parameters, and the \nsystem continuously scans job listings, analyzes them against uploaded resumes using AI models, and calculates \na compatibility score. It simulates an HR specialist by offering smart feedback and tailored cover letters with \na single click. \nBuilt with Spring Boot 3, Java 21, and Vaadin 24 for UI, the backend leverages PostgreSQL, LangChain for AI \noperations, RabbitMQ for async processing, and is fully containerized with Docker.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://jeeker.one",
+        "description": "Web platform to automate and optimize job searching using AI"
+      }
+    ]
+  },
+  {
+    "name": "Blog Backend Application",
+    "link": "https://blog.surkoff.com",
+    "image": "assets/images/projects/BlogFrontEnd.png",
+    "description": "Backend engine for a blogging platform with user registration (secured by email confirmation and CAPTCHA), post \ncreation, commenting, and like functionality. \nBuilt with Java 11, Spring Framework, and MySQL. Includes unit testing via JUnit, email delivery with \nJakarta Mail, and CAPTCHA with Cage.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://blog.surkoff.com",
+        "description": "Live blogging platform (frontend + backend)"
+      },
+      {
+        "name": "Code backend",
+        "link": "https://github.com/s-rb/blog-engine"
+      }
+    ]
+  },
+  {
+    "name": "E-commerce Full Stack Application",
+    "link": "https://github.com/s-rb/ecommerce-backend",
+    "image": "assets/images/projects/EcommerceShop.png",
+    "description": "Full-featured e-commerce application built with Spring Boot 2 and Angular. Supports product browsing, ordering, \nand integrates a payment processor via API. \nBackend in Java 17, frontend in TypeScript.\n",
+    "links": [
+      {
+        "name": "Code backend",
+        "link": "https://github.com/s-rb/ecommerce-backend",
+        "description": "Java backend"
+      },
+      {
+        "name": "Code frontend",
+        "link": "https://github.com/s-rb/ecommerce-frontend",
+        "description": "Angular frontend"
+      }
+    ]
+  },
+  {
+    "name": "Japan Cafe",
+    "link": "https://japan-cafe.surkoff.com",
+    "image": "assets/images/projects/JapanCafe.png",
+    "description": "Simple ReactJS-based website created for practicing frontend development. Features a café menu and user \ninteraction UI. \nBuilt with JavaScript, HTML, and CSS.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://japan-cafe.surkoff.com"
+      },
+      {
+        "name": "Try on GitHub",
+        "link": "https://s-rb.github.io/japan-cafe/"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/japan-cafe"
+      }
+    ]
+  },
+  {
+    "name": "Quiz App",
+    "link": "https://quiz.surkoff.com",
+    "image": "assets/images/projects/Quiz.png",
+    "description": "A ReactJS educational quiz app. It fetches questions from the OpenTDB API and calculates quiz results. Designed \nfor learning React fundamentals. \nCreated with JavaScript using create-react-app.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://quiz.surkoff.com"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/react-quiz-app"
+      }
+    ]
+  },
+  {
+    "name": "Skidka4uBot",
+    "link": "https://github.com/s-rb/PriceWatcherBot",
+    "image": "assets/images/projects/Bot.png",
+    "description": "Telegram bot and backend service for tracking real discounts across online stores. Users can subscribe to specific \ndiscounts or product categories. \nBackend uses Java 17, Spring Boot 2, Selenium with Firefox for scraping, and RabbitMQ for async communication. \nAll microservices are containerized in Docker.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/PriceWatcherBot"
+      }
+    ]
+  },
+  {
+    "name": "ChatGPT Telegram Bot",
+    "link": "https://github.com/s-rb/chatgpt-bot",
+    "image": "assets/images/projects/ChatGptTgBot.png",
+    "description": "Telegram bot for interacting with OpenAI's ChatGPT API. Admin users can grant access to third parties. User data \nis stored in-memory and in files. \nBuilt with Java 17, Maven, using org.telegram.telegrambots and com.theokanning.openai-gpt3-java.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/chatgpt-bot"
+      }
+    ]
+  },
+  {
+    "name": "Skidki4u Frontend",
+    "link": null,
+    "image": "assets/images/projects/PriceWatchFront.png",
+    "description": "React frontend client for the Skidka4uBot backend system. Displays price alerts and notifications. \nBuilt with TypeScript, ReactJS, HTML, and CSS.\n"
+  },
+  {
+    "name": "Portfolio Website",
+    "link": "https://surkoff.com",
+    "image": "assets/images/projects/Portfolio.png",
+    "description": "Personal portfolio website built with ReactJS and JavaScript. Showcases projects and skills.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://surkoff.com"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/portfolio-front"
+      }
+    ]
+  },
+  {
+    "name": "Costs Log",
+    "link": "https://costs-log.surkoff.com/",
+    "image": "assets/images/projects/CostsLog.png",
+    "description": "Expense tracking web app with diagram visualization. Built with ReactJS, JavaScript, HTML, and CSS.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://costs-log.surkoff.com/"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/react-costs-log-app"
+      }
+    ]
+  },
+  {
+    "name": "Interactive Poster",
+    "link": "https://github.com/s-rb/interactive-java-poster",
+    "image": "assets/images/projects/InteractivePoster.png",
+    "description": "A Valentine’s Day interactive desktop poster created using Java 11 and LibGDX. \nBuilt as part of a GeekBrains intensive.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/interactive-java-poster"
+      }
+    ]
+  },
+  {
+    "name": "GUI HashGenerator Desktop App",
+    "link": "https://github.com/s-rb/gui-hashcode-generator",
+    "image": "assets/images/projects/HashGenerator.png",
+    "description": "JavaFX-based multithreaded desktop app for generating and exporting hashcodes of subdirectories. Supports export to CSV. \nBuilt with Java 11 (Concurrent, Stream API, IO/NIO).\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/gui-hashcode-generator"
+      }
+    ]
+  },
+  {
+    "name": "Catch the Drop",
+    "link": "https://github.com/s-rb/simple-java-game-catch-the-drop",
+    "image": "assets/images/projects/JavaGameCatch.png",
+    "description": "Simple 2D Java game created with Java 11 and Swing during GeekBrains training.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/simple-java-game-catch-the-drop"
+      }
+    ]
+  },
+  {
+    "name": "Task List",
+    "link": "http://tasklist.surkoff.com/",
+    "image": "assets/images/projects/Tasklist_screen.png",
+    "description": "A basic React task manager. Users can add and remove tasks in a minimalistic UI. Built with JavaScript, ReactJS, HTML, and CSS.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "http://tasklist.surkoff.com/"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/styling-components-app"
+      }
+    ]
+  },
+  {
+    "name": "Netty Chat",
+    "link": "https://github.com/s-rb/SimpleNettyChat",
+    "image": "assets/images/projects/NettyChat.png",
+    "description": "Lightweight Java 17 client-server chat application built using Netty and JavaFX. Supports multiple concurrent \nclients. Logging via Log4j.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://github.com/s-rb/SimpleNettyChat"
+      }
+    ]
+  },
+  {
+    "name": "Android Game Like Agar.io",
+    "link": "https://github.com/s-rb/simple-android-java-game",
+    "image": "assets/images/projects/AndroidAgar.png",
+    "description": "Android arcade game inspired by Agar.io. \nBuilt with Java 11 and Gradle. Features touch interaction and basic collision logic.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/simple-android-java-game"
+      }
+    ]
+  }
+]

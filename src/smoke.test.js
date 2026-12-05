@@ -18,7 +18,7 @@ test("app renders", () => {
     expect(screen.getAllByText(/Home/i).length).toBeGreaterThan(0);
 });
 
-test("cv renders with fallback data", () => {
+test("cv renders from synced data", () => {
     render(<MemoryRouter><CV/></MemoryRouter>);
     expect(screen.getByText("Education")).toBeInTheDocument();
 });

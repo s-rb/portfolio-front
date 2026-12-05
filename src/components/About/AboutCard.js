@@ -1,12 +1,9 @@
 import React from "react";
 import Card from "react-bootstrap/Card";
 import {Summary} from "../../Summary";
-import {experienceData as defaultExpData} from "../../data/experienceData";
-import {loadOptionalJson} from "../../data/optionalData";
+import {experienceData} from "../../data/resumeData";
 
 function AboutCard() {
-    const experienceData = loadOptionalJson("fetchedWorkExperience.json", defaultExpData);
-
     return (
         <Card className="quote-card-view">
             <div className="blockquote mb-0 p-3" style={{textAlign: "justify"}}>

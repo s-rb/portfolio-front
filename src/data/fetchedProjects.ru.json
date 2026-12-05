@@ -1,0 +1,224 @@
+[
+  {
+    "name": "Jeeker - AI Job Seeker",
+    "link": "https://jeeker.one",
+    "image": "assets/images/projects/JeekerScreenshot.png",
+    "description": "Jeeker — это полнофункциональная платформа для автоматизации поиска работы на основе ИИ. Пользователи задают параметры поиска, \nсистема непрерывно сканирует вакансии, анализирует их с помощью ИИ-моделей в сопоставлении с загруженными резюме и вычисляет \nстепень соответствия. Она имитирует работу HR-специалиста, предоставляя умные рекомендации и готовые сопроводительные письма \nв один клик. \nРазработана на Spring Boot 3, Java 21 и Vaadin 24 для UI, бэкенд использует PostgreSQL, LangChain для AI-операций, RabbitMQ для \nасинхронной обработки, полностью контейнеризирована в Docker.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://jeeker.one",
+        "description": "Веб-платформа для автоматизации и оптимизации поиска работы с использованием ИИ"
+      }
+    ]
+  },
+  {
+    "name": "Blog Backend Application",
+    "link": "https://blog.surkoff.com",
+    "image": "assets/images/projects/BlogFrontEnd.png",
+    "description": "Движок бэкенда для блоговой платформы с регистрацией пользователей (подтверждение по email и CAPTCHA), созданием постов, \nкомментариями и лайками. \nРеализован на Java 11, Spring Framework и MySQL. Включает модульное тестирование через JUnit, отправку писем через Jakarta Mail, \nи CAPTCHA с помощью Cage.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://blog.surkoff.com",
+        "description": "Действующая блог-платформа (фронтенд + бэкенд)"
+      },
+      {
+        "name": "Исходный код бэкенда",
+        "link": "https://github.com/s-rb/blog-engine"
+      }
+    ]
+  },
+  {
+    "name": "E-commerce Full Stack Application",
+    "link": "https://github.com/s-rb/ecommerce-backend",
+    "image": "assets/images/projects/EcommerceShop.png",
+    "description": "Полнофункциональное веб-приложение для интернет-магазина, построенное на Spring Boot 2 и Angular. Поддерживает просмотр товаров, \nоформление заказов и интеграцию с платёжным шлюзом через API. \nБэкенд на Java 17, фронтенд на TypeScript.\n",
+    "links": [
+      {
+        "name": "Code backend",
+        "link": "https://github.com/s-rb/ecommerce-backend",
+        "description": "Java backend"
+      },
+      {
+        "name": "Code frontend",
+        "link": "https://github.com/s-rb/ecommerce-frontend",
+        "description": "Angular frontend"
+      }
+    ]
+  },
+  {
+    "name": "Japan Cafe",
+    "link": "https://japan-cafe.surkoff.com",
+    "image": "assets/images/projects/JapanCafe.png",
+    "description": "Простой сайт на ReactJS, созданный для практики фронтенд-разработки. Содержит меню кафе и пользовательский интерфейс. \nРеализован на JavaScript, HTML и CSS.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://japan-cafe.surkoff.com"
+      },
+      {
+        "name": "Try on GitHub",
+        "link": "https://s-rb.github.io/japan-cafe/"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/japan-cafe"
+      }
+    ]
+  },
+  {
+    "name": "Quiz App",
+    "link": "https://quiz.surkoff.com",
+    "image": "assets/images/projects/Quiz.png",
+    "description": "Обучающее приложение-викторина на ReactJS. Загружает вопросы из OpenTDB API и подсчитывает результаты. Создано для изучения \nоснов React. \nРазработано на JavaScript с использованием create-react-app.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://quiz.surkoff.com"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/react-quiz-app"
+      }
+    ]
+  },
+  {
+    "name": "Skidka4uBot",
+    "link": "https://github.com/s-rb/PriceWatcherBot",
+    "image": "assets/images/projects/Bot.png",
+    "description": "Telegram-бот и сервис бэкенда для отслеживания реальных скидок в интернет-магазинах. Пользователи могут подписываться на \nконкретные скидки или категории товаров. \nБэкенд использует Java 17, Spring Boot 2, Selenium с Firefox для парсинга и RabbitMQ для асинхронного обмена сообщениями. \nВсе микросервисы контейнеризированы в Docker.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/PriceWatcherBot"
+      }
+    ]
+  },
+  {
+    "name": "ChatGPT Telegram Bot",
+    "link": "https://github.com/s-rb/chatgpt-bot",
+    "image": "assets/images/projects/ChatGptTgBot.png",
+    "description": "Telegram-бот для взаимодействия с API OpenAI ChatGPT. Администраторы могут предоставлять доступ третьим лицам. Данные \nпользователей хранятся в памяти и в файлах. \nПостроен на Java 17, Maven, с использованием библиотек org.telegram.telegrambots и com.theokanning.openai-gpt3-java.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/chatgpt-bot"
+      }
+    ]
+  },
+  {
+    "name": "Skidki4u Frontend",
+    "link": null,
+    "image": "assets/images/projects/PriceWatchFront.png",
+    "description": "React-клиент фронтенда для бэкенд-системы Skidka4uBot. Отображает оповещения о ценах и уведомления. \nРеализован на TypeScript, ReactJS, HTML и CSS.\n"
+  },
+  {
+    "name": "Portfolio Website",
+    "link": "https://surkoff.com",
+    "image": "assets/images/projects/Portfolio.png",
+    "description": "Личный сайт-портфолио на ReactJS и JavaScript. Демонстрирует проекты и навыки.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://surkoff.com"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/portfolio-front"
+      }
+    ]
+  },
+  {
+    "name": "Costs Log",
+    "link": "https://costs-log.surkoff.com/",
+    "image": "assets/images/projects/CostsLog.png",
+    "description": "Веб-приложение для учёта расходов с визуализацией диаграмм. Построено на ReactJS, JavaScript, HTML и CSS.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://costs-log.surkoff.com/"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/react-costs-log-app"
+      }
+    ]
+  },
+  {
+    "name": "Interactive Poster",
+    "link": "https://github.com/s-rb/interactive-java-poster",
+    "image": "assets/images/projects/InteractivePoster.png",
+    "description": "Интерактивный десктопный постер ко Дню святого Валентина, созданный на Java 11 и LibGDX. \nРазработан в рамках интенсива GeekBrains.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/interactive-java-poster"
+      }
+    ]
+  },
+  {
+    "name": "GUI HashGenerator Desktop App",
+    "link": "https://github.com/s-rb/gui-hashcode-generator",
+    "image": "assets/images/projects/HashGenerator.png",
+    "description": "Многопоточное десктопное приложение на JavaFX для генерации и экспорта хеш-кодов поддиректорий. Поддерживает экспорт в CSV. \nРеализовано на Java 11 (Concurrent, Stream API, IO/NIO).\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/gui-hashcode-generator"
+      }
+    ]
+  },
+  {
+    "name": "Catch the Drop",
+    "link": "https://github.com/s-rb/simple-java-game-catch-the-drop",
+    "image": "assets/images/projects/JavaGameCatch.png",
+    "description": "Простая 2D-игра на Java, созданная с использованием Java 11 и Swing в рамках обучения в GeekBrains.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/simple-java-game-catch-the-drop"
+      }
+    ]
+  },
+  {
+    "name": "Task List",
+    "link": "http://tasklist.surkoff.com/",
+    "image": "assets/images/projects/Tasklist_screen.png",
+    "description": "Базовый менеджер задач на React. Пользователи могут добавлять и удалять задачи в минималистичном интерфейсе. Разработан на \nJavaScript, ReactJS, HTML и CSS.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "http://tasklist.surkoff.com/"
+      },
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/styling-components-app"
+      }
+    ]
+  },
+  {
+    "name": "Netty Chat",
+    "link": "https://github.com/s-rb/SimpleNettyChat",
+    "image": "assets/images/projects/NettyChat.png",
+    "description": "Лёгкое клиент-серверное чат-приложение на Java 17, использующее Netty и JavaFX. Поддерживает множество одновременных клиентов. \nЛогирование через Log4j.\n",
+    "links": [
+      {
+        "name": "Try it!",
+        "link": "https://github.com/s-rb/SimpleNettyChat"
+      }
+    ]
+  },
+  {
+    "name": "Android Game Like Agar.io",
+    "link": "https://github.com/s-rb/simple-android-java-game",
+    "image": "assets/images/projects/AndroidAgar.png",
+    "description": "Аркадная игра для Android, вдохновлённая Agar.io. \nРазработана на Java 11 с использованием Gradle. Реализовано управление касаниями и базовая логика столкновений.\n",
+    "links": [
+      {
+        "name": "Code",
+        "link": "https://github.com/s-rb/simple-android-java-game"
+      }
+    ]
+  }
+]

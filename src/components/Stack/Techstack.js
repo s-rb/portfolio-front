@@ -1,8 +1,7 @@
 import React from "react";
 import {Col, Row} from "react-bootstrap";
 import Container from "react-bootstrap/Container";
-import defaultTechStack from "../../data/techStack";
-import {loadOptionalJson} from "../../data/optionalData";
+import {techStackData} from "../../data/resumeData";
 
 const isSVG = (icon) => {
     return icon && icon.endsWith('.svg');
@@ -64,13 +63,11 @@ const TechStackSection = ({title, items}) => {
 };
 
 function Techstack() {
-    const techStack = loadOptionalJson("fetchedTechStack.json", defaultTechStack);
-
     return (
         <Container>
-            <TechStackSection title={<>Primary <strong className="blue">Stack</strong></>} items={techStack?.primary} />
-            <TechStackSection title={<>Secondary <strong className="blue">Stack</strong></>} items={techStack?.secondary} />
-            <TechStackSection title={<>Hobby <strong className="blue">Stack</strong></>} items={techStack?.hobby} />
+            <TechStackSection title={<>Primary <strong className="blue">Stack</strong></>} items={techStackData?.primary} />
+            <TechStackSection title={<>Secondary <strong className="blue">Stack</strong></>} items={techStackData?.secondary} />
+            <TechStackSection title={<>Hobby <strong className="blue">Stack</strong></>} items={techStackData?.hobby} />
         </Container>
     );
 }

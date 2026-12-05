@@ -1,0 +1,267 @@
+{
+  "name": "Roman Surkov",
+  "job-title": "Senior Software Engineer",
+  "description": [
+    "Backend Java Developer delivering high-performance APIs, scalable microservices, and seamless integrations for fintech, banking, and government systems.",
+    "Expert in Java 17+ and Spring Boot, focused on clean, maintainable code; skilled in modernizing legacy systems, optimizing performance, and ensuring availability under heavy load. Proficient in testing, CI/CD, and observability to deliver secure, stable, and production-ready releases.",
+    "Creator of Jeeker.one — an AI-powered job search assistant demonstrating skills in Java, Spring Boot, and complex system integration.",
+    "Spent 10 years working in the designing of engineering systems, leading design teams, and managing project implementation following graduation in 2009, my strong desire to pursue a career in software development led me to become a Java developer",
+    "Open to relocation or remote opportunities to bring expertise to an international team and contribute to impactful, innovative products."
+  ],
+  "selected_achievements": [
+    "Delivered mission-critical biometric integration with the Russian Unified Biometric System (UBS) ahead of schedule, enabling biometric payments, fraud detection, and regulatory compliance.",
+    "Designed and implemented e-signature loan workflows, tripling issuance volume and significantly improving customer experience.",
+    "Launched automotive dealership credit systems, opening new revenue streams and strengthening partnerships.",
+    "Migrated key microservices to Java 17+ and Spring Boot 3.x, improving maintainability, scalability, and performance; introduced automated testing and CI/CD pipelines.",
+    "Built and published Jeeker — an AI-driven job search platform with intelligent vacancy parsing, profile–vacancy matching, and automated cover letter generation. Try it at https://jeeker.one"
+  ],
+  "core-competencies": [
+    "Java 17+",
+    "Kotlin",
+    "Spring&nbsp;Framework",
+    "Microservices",
+    "REST API",
+    "PostgreSQL",
+    "MongoDB",
+    "Docker",
+    "Git",
+    "CI/CD",
+    "Jenkins",
+    "JUnit/Mockito",
+    "Kafka",
+    "RabbitMQ",
+    "ELK/Kibana",
+    "FinTech",
+    "Agile",
+    "Scrum"
+  ],
+  "experience": [
+    {
+      "period": {
+        "started": "12.2023",
+        "finished": null
+      },
+      "company": "AlfaBank",
+      "position": "Lead software engineer",
+      "description": [
+        "Delivered mission-critical biometric functionality to meet new regulations, including two-way integration with the Unified Biometric System (UBS).",
+        "Implemented upload of biometric data and consumption of vector-based identifiers from UBS.",
+        "Migrated microservices to Java 17+ and Spring Boot 3.x; added unit & integration tests and configured Jenkins builds.",
+        "Improved monitoring and incident response through structured logs and dashboards.",
+        "Served as Scrum Master: led Agile ceremonies and backlog grooming to increase delivery cadence.",
+        "Enabled biometric features in production: branch queueing, biometric payments (bio-acquiring), fraud detection, and staff-assisted confirmations."
+      ]
+    },
+    {
+      "period": {
+        "started": "10.2021",
+        "finished": "12.2023"
+      },
+      "company": "It_one",
+      "position": "Senior software engineer",
+      "description": [
+        "Launched credit application workflows in dealership points of sale, among the first on the market.",
+        "Implemented e-signature flows for loan documents, increasing loan issuance threefold.",
+        "Enabled cross-flow reuse of declined applications, increasing approvals by ~10%.",
+        "Built core banking software for one of the largest financial institutions in the country."
+      ]
+    },
+    {
+      "period": {
+        "started": "09.2020",
+        "finished": "10.2021"
+      },
+      "company": "Colvir",
+      "position": "Java developer",
+      "description": [
+        "Maintained and enhanced the company's flagship banking product features.",
+        "Implemented a multithreaded market-data receiver for KASE exchange: multicast UDP handling, deduplication and fault tolerance."
+      ]
+    },
+    {
+      "period": {
+        "started": "07.2020",
+        "finished": "09.2021"
+      },
+      "company": "Codemark",
+      "position": "Backend Developer",
+      "description": [
+        "Developed backend modules for sports federation and election systems.",
+        "Implemented fuzzy search (vector similarity and trigram) and automated data ingestion with quality checks."
+      ]
+    }
+  ],
+  "engineering_experience": [
+    {
+      "period": {
+        "started": "07.2009",
+        "finished": "11.2019"
+      },
+      "company": "Ey / Nipi / Rostelecom / Sys / Ets",
+      "position": "Chief project engineer / Lead design engineer / Contractor / Expert",
+      "description": [
+        "Led engineering projects for power plants, hydro stations, and spaceport systems.",
+        "Oversaw construction monitoring, compliance, and team coordination"
+      ]
+    }
+  ],
+  "not_relevant_experience": [
+    {
+      "period": {
+        "started": "2018",
+        "finished": "2019"
+      },
+      "company": "Nipi",
+      "position": "Expert at reporting and planning department",
+      "description": ""
+    },
+    {
+      "period": {
+        "started": "2017",
+        "finished": "2018"
+      },
+      "company": "Rostelecom",
+      "position": "Contractor at Nizhne-Bureyskaya HPP construction",
+      "description": ""
+    },
+    {
+      "period": {
+        "started": "2015",
+        "finished": "2017"
+      },
+      "company": "Ey",
+      "position": "Contractor at Blagoveschenskaya TPP reconstruction",
+      "description": ""
+    },
+    {
+      "period": {
+        "started": "2013",
+        "finished": "2015"
+      },
+      "company": "Sys",
+      "position": "Chief project engineer",
+      "description": ""
+    },
+    {
+      "period": {
+        "started": "2009",
+        "finished": "2013"
+      },
+      "company": "Ets",
+      "position": "Lead design engineer",
+      "description": ""
+    }
+  ],
+  "education": [
+    {
+      "company": "Amur State University",
+      "additional": "Faculty of Power Engineering",
+      "qualification": "Specialist Degree – Engineering of Power Plants",
+      "date_start": "08.2004",
+      "date_end": "07.2009",
+      "period": "5y"
+    },
+    {
+      "company": "Skillbox",
+      "qualification": "Java Developer Certificate",
+      "date_start": "07.2019",
+      "date_end": "05.2020",
+      "period": "1y"
+    }
+  ],
+  "certifications": [
+    {
+      "company": "JetBrains Academy (Hyperskill)",
+      "date": "12.2024",
+      "name": "Kotlin Developer"
+    },
+    {
+      "company": "Stepik",
+      "date": "01.2024",
+      "name": "Ansible for Beginners + Hands-on Experience"
+    },
+    {
+      "company": "Stepik",
+      "date": "12.2023",
+      "name": "Kubernetes for Users"
+    },
+    {
+      "company": "Specialist Training Center",
+      "date": "06.2023",
+      "name": "Refactoring as a Systematic Approach"
+    },
+    {
+      "company": "Udemy",
+      "date": "10.2023",
+      "name": "FullStack: Angular and Java SpringBoot E-Commerce Website"
+    },
+    {
+      "company": "IBS Training Center",
+      "date": "05.2023",
+      "name": "Design Patterns (GoF). Java Edition"
+    },
+    {
+      "company": "IBS Training Center",
+      "date": "12.2022",
+      "name": "Java Efficiency & Tooling"
+    },
+    {
+      "company": "Mail.ru",
+      "date": "04.2020",
+      "name": "Web Service Development in Java"
+    },
+    {
+      "company": "Fluent Cities",
+      "dateStart": "08.2018",
+      "dateEnd": "05.2019",
+      "name": "Business English Intermediate"
+    },
+    {
+      "company": "Management Systems",
+      "date": "08.2015",
+      "name": "Project Management with Oracle Primavera"
+    }
+  ],
+  "companies": {
+    "Ey": {
+      "name": "Ernst & Young",
+      "url": "https://ey.com"
+    },
+    "It_one": {
+      "name": "It-one",
+      "url": "https://it-one.ru"
+    },
+    "AlfaBank": {
+      "name": "Alfa-Bank",
+      "url": "https://alfabank.ru"
+    },
+    "Colvir": {
+      "name": "Colvir Software Solutions",
+      "url": "https://colvir.com"
+    },
+    "Codemark": {
+      "name": "Codemark",
+      "url": "http://codemark.ru/"
+    },
+    "Skillbox": {
+      "name": "Skillbox",
+      "url": "https://skillbox.ru"
+    },
+    "Nipi": {
+      "name": "NIPIGAZ (SIBUR Group)",
+      "url": "https://www.nipigas.ru/"
+    },
+    "Sys": {
+      "name": "System & Networks",
+      "url": null
+    },
+    "Ets": {
+      "name": "Electrical Systems",
+      "url": "http://etsystem.ru/"
+    },
+    "Rostelecom": {
+      "name": "Rostelecom",
+      "url": "https://rt.ru"
+    }
+  }
+}

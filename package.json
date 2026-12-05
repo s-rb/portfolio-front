@@ -27,7 +27,6 @@
     "postinstall": "node scripts/patch-bootstrap-css.js",
     "fetch-data": "node src/scripts/fetchData.js",
     "prebuild": "npm run fetch-data",
-    "prestart": "npm run fetch-data",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
@@ -39,11 +38,6 @@
       "react-app",
       "react-app/jest"
     ]
-  },
-  "jest": {
-    "moduleNameMapper": {
-      "^.+/optionalContext$": "<rootDir>/src/data/optionalContext.jest.js"
-    }
   },
   "browserslist": {
     "production": [

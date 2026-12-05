@@ -3,11 +3,9 @@ import { AiFillGithub } from "react-icons/ai";
 import { SiLeetcode } from "react-icons/si";
 import React from "react";
 import cvStyle from "../CV/Cv.module.css";
-import {hasDownloadedCv} from "../../data/optionalData";
+import {CV_PATH} from "../../data/resumeData";
 
 export const Social = (props) => {
-    const myCvLink = hasDownloadedCv() ? "/cv/Roman_Surkov_CV_updated.pdf" : "/cv/Roman_Surkov_Cv.pdf";
-
     const iconsClassName = `${props.iconsStyle ? cvStyle[props.iconsStyle] : "icon-colour home-social-icons"}`;
 
     return <>
@@ -58,7 +56,7 @@ export const Social = (props) => {
             </li>
             {props.iconsStyle && <li className="social-icons" key={'s4'}>
                 <a
-                    href={myCvLink}
+                    href={CV_PATH}
                     download={"Roman_Surkov_CV.pdf"}
                     target="_blank"
                     rel="noreferrer"

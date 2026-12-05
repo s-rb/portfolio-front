@@ -3,14 +3,11 @@ import {differenceInCalendarMonths} from "date-fns";
 import {Container} from "react-bootstrap";
 import Particle from "../Particle";
 import {Social} from "../Social/Social";
-import { experienceData as defaultExpData } from "../../data/experienceData";
-import { loadOptionalJson } from "../../data/optionalData";
+import { experienceData } from "../../data/resumeData";
 import styles from './Cv.module.css';
 import {Summary} from "../../Summary";
 
 function CV() {
-    const experienceData = loadOptionalJson("fetchedWorkExperience.json", defaultExpData);
-
     function getDateDiffString(first, second) {
         // Определяем текущую дату как объект
         const now = new Date();
