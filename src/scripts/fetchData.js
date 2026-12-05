@@ -2,7 +2,9 @@ const fetch = require("node-fetch");
 const yaml = require("js-yaml");
 const fs = require("fs");
 const path = require("path");
-const {wait} = require("@testing-library/user-event/dist/utils");
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const USER_AGENT = "portfolio-front-data-fetcher";
 
 const DATA_URL = "https://raw.githubusercontent.com/s-rb/site/refs/heads/master/_data/cv_data.yml";
 const OUTPUT_PATH = path.resolve(__dirname, "../data/fetchedWorkExperience.json");
@@ -78,7 +80,7 @@ async function fetchIcons() {
     try {
         // Запрос к GitHub API для получения списка файлов
         const response = await fetch(ICONS_API_URL, {
-            headers: { "Accept": "application/vnd.github.v3+json" } // Указываем API-версию
+            headers: { "Accept": "application/vnd.github.v3+json", "User-Agent": USER_AGENT } // Указываем API-версию
         });
         if (!response.ok) throw new Error("Failed to fetch icons list from GitHub");
 
@@ -90,6 +92,7 @@ async function fetchIcons() {
         // Скачиваем каждый файл, если он не существует
         for (const file of files) {
             try {
+                let downloaded = false;
                 if (file.type === "file" && file.download_url) {
                     const iconPath = path.join(ICONS_OUTPUT_DIR, file.name);
 
@@ -106,8 +109,9 @@ async function fetchIcons() {
                     const iconBuffer = await iconResponse.buffer();
                     fs.writeFileSync(iconPath, iconBuffer);
                     console.log(`Icon ${file.name} saved to:`, iconPath);
+                    downloaded = true;
                 }
-                await wait(1000);
+                if (downloaded) await sleep(1000);
             } catch (ex) {
                 console.error("Error fetching image: ", ex.message)
             }
@@ -122,7 +126,7 @@ async function fetchProjectImages() {
     try {
         // Запрос к GitHub API для получения списка файлов
         const response = await fetch(PROJECT_IMAGES_API_URL, {
-            headers: { "Accept": "application/vnd.github.v3+json" } // Указываем API-версию
+            headers: { "Accept": "application/vnd.github.v3+json", "User-Agent": USER_AGENT } // Указываем API-версию
         });
         if (!response.ok) throw new Error("Failed to fetch icons list from GitHub");
 
@@ -134,6 +138,7 @@ async function fetchProjectImages() {
         // Скачиваем каждый файл, если он не существует
         for (const file of files) {
             try {
+                let downloaded = false;
                 if (file.type === "file" && file.download_url) {
                     const iconPath = path.join(PROJECT_IMAGES_OUTPUT_DIR, file.name);
 
@@ -150,8 +155,9 @@ async function fetchProjectImages() {
                     const iconBuffer = await iconResponse.buffer();
                     fs.writeFileSync(iconPath, iconBuffer);
                     console.log(`Icon ${file.name} saved to:`, iconPath);
+                    downloaded = true;
                 }
-                await wait(1000);
+                if (downloaded) await sleep(1000);
             } catch (ex) {
                 console.error("Error fetching image: ", ex.message)
             }
@@ -180,15 +186,15 @@ async function fetchCV() {
 
 async function fetchAll() {
     await fetchData();
-    await wait(1000);
+    await sleep(1000);
     await fetchTechStack();
-    await wait(1000);
+    await sleep(1000);
     await fetchIcons();
-    await wait(1000);
+    await sleep(1000);
     await fetchProjects();
-    await wait(1000);
+    await sleep(1000);
     await fetchProjectImages();
-    await wait(1000);
+    await sleep(1000);
     await fetchCV();
 }
 
