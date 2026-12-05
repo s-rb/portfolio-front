@@ -1,46 +1,87 @@
 # portfolio-front
-Portfolio site
 
-### This is my portfolio website - the tools I used to build this are
-- HTML5
-- CSS
-- JavaScript
-- ReactJS
+Личный сайт-портфолио на React (Create React App), публикуется на surkoff.com.
+Соседний сайт на Jekyll живёт в `s-rb/site` и публикуется на site.surkoff.com.
 
-### Credits
-- React Bootstrap: https://react-bootstrap.github.io/
-- Loading SVG: https://github.com/SamHerbert/SVG-Loaders
+## Стек
 
-### Local development
-- `npm install` - установка зависимостей (также патчит устаревшее CSS-свойство bootstrap)
+- React 17, react-scripts 5
+- react-bootstrap 2, bootstrap 5
+- react-router-dom 6
+
+## Локальная разработка
+
+- `npm install` - установка зависимостей; postinstall патчит устаревшее
+  CSS-свойство в bootstrap, иначе сборка падает на предупреждении autoprefixer
 - `npm start` - dev-сервер на http://localhost:3000
-- `npm test` - тесты
+- `npm test` - тесты (smoke-набор в `src/smoke.test.js`)
 - `npm run build` - production-сборка в `build/`
+- `npm run fetch-data` - обновить данные из репозитория-источника
 
-### Data
+## Откуда берутся данные
 
-Все данные о резюме живут в одном репозитории-источнике: https://github.com/s-rb/s-rb
+Единственный источник данных о резюме: https://github.com/s-rb/s-rb
+Этот репозиторий ничего не редактирует, он только скачивает.
 
-| Что | Откуда берётся |
-| --- | --- |
-| Опыт, образование, сертификаты | `_data/cv_data.yml` |
-| Проекты | `_data/projects.yml` |
-| Технологический стек | `_data/tech-stack.yml` |
-| Иконки | `assets/images/icons/*.svg` |
-| Скриншоты проектов | `assets/images/projects/*.png` |
-| PDF резюме | `cv/Roman_Surkov_Cv.pdf` |
+| Что | Файл в `s-rb/s-rb` | Куда попадает здесь |
+| --- | --- | --- |
+| Опыт, образование, сертификаты | `_data/cv_data.yml` | `src/data/fetchedWorkExperience.json` |
+| То же на русском | `_data/rus/cv_data.yml` | `src/data/fetchedWorkExperience.ru.json` |
+| Проекты | `_data/projects.yml` | `src/data/fetchedProjects.json` |
+| То же на русском | `_data/rus/projects.yml` | `src/data/fetchedProjects.ru.json` |
+| Технологический стек | `_data/tech-stack.yml` | `src/data/fetchedTechStack.json` |
+| Иконки | `assets/images/icons/*.svg` | `public/assets/images/icons/` |
+| Скриншоты проектов | `assets/images/projects/*.png` | `public/assets/images/projects/` |
+| PDF резюме | `cv/Roman_Surkov_CV.pdf` | `public/cv/Roman_Surkov_CV.pdf` |
 
-`npm run fetch-data` скачивает их в `src/data/fetched*.json`, `public/assets/images`
-и `public/cv`. Эти файлы закоммичены, поэтому сборка работает без сети и всегда
-показывает зафиксированную ревизию данных. `prebuild` обновляет их перед сборкой.
+Русские файлы скачиваются, но в интерфейсе пока не используются: это задел под
+двуязычность.
 
-Скачивание идёт только через `raw.githubusercontent.com`, без GitHub API и без
-токена, поэтому не упирается в rate limit.
+### Как обновляются данные
 
-Данные не редактируются здесь: правки вносятся в `s-rb/s-rb`, оттуда они
-приезжают сюда и в Jekyll-сайт `site.surkoff.com`.
+`src/scripts/fetchData.js` скачивает файлы через `raw.githubusercontent.com`.
+GitHub API и токен не нужны, поэтому нет ограничения на число запросов.
+Список иконок и скриншотов берётся из самих YAML, новый пункт в данных не
+требует правок здесь.
 
-### Deploy
+Скачанные файлы закоммичены. Это значит:
 
-`npm run deploy` публикует содержимое `build/` на GitHub Pages.
-`public/404.html` сохраняет работу прямых ссылок (`/projects`, `/cv`) на статическом хостинге.
+- сборка работает без сети и всегда показывает зафиксированную ревизию данных;
+- `prebuild` обновляет их перед сборкой, а `prestart` сеть больше не трогает;
+- если скачивание упало, сборка не падает, остаётся предыдущая версия.
+
+Код данных читает через единственную точку - `src/data/resumeData.js`.
+Путь к PDF тоже оттуда (`CV_PATH`), поэтому имя файла задано в одном месте.
+
+### Как обновить данные руками
+
+```bash
+npm run fetch-data
+npm run build
+```
+
+Если хотите зафиксировать свежие данные в истории, закоммитьте изменения в
+`src/data/fetched*.json`, `public/assets/images` и `public/cv`.
+
+## Деплой
+
+`npm run deploy` собирает проект и публикует `build/` на GitHub Pages.
+`public/404.html` сохраняет работу прямых ссылок (`/projects`, `/cv`) на
+статическом хостинге без rewrite-правил.
+
+## Структура
+
+```
+src/
+  components/     страницы и общие блоки
+  data/           resumeData.js - точка доступа, fetched*.json - снапшоты данных
+  scripts/        fetchData.js - скачивание данных
+scripts/          утилиты сборки (патч bootstrap, оптимизация картинок)
+public/           404.html, CNAME, ассеты и PDF
+```
+
+## Известные ограничения
+
+- React 17 и react-scripts 5 не поддерживаются, миграция планируется.
+- Часть зависимостей не используется (`@react-pdf/renderer`, `react-pdf`).
+- На мобильных адаптив таймлайна требует визуальной проверки.
