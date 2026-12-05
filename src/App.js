@@ -11,9 +11,11 @@ import {
   BrowserRouter as Router,
   Route,
   Routes,
-  Navigate
+  Navigate,
+  useLocation
 } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import ErrorBoundary from "./components/ErrorBoundary";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -38,6 +40,13 @@ import Contacts from "./components/Contacts/Contacts";
   }
 }());
 
+// A route error must not stick after the user navigates to another page,
+// so the boundary is reset on every pathname change.
+function RouteErrorBoundary({ children }) {
+  const { pathname } = useLocation();
+  return <ErrorBoundary key={pathname}>{children}</ErrorBoundary>;
+}
+
 function App() {
   const [load, upadateLoad] = useState(true);
 
@@ -55,16 +64,17 @@ function App() {
       <div className="App" id={load ? "no-scroll" : "scroll"}>
         <Navbar />
         <ScrollToTop />
-        <Routes>
-          <Route key={"ap01"} path="/" element={<Home />} />
-          <Route key={"ap02"} path="/projects" element={<Projects />} />
-          <Route key={"ap03"} path="/cv" element={<CV key={'ap030'}/>} />
-          <Route key={"ap04"} path="/about" element={<About />} />
-          <Route key={"ap06"} path="/stack" element={<Stack />} />
-          <Route key={"ap07"} path="/contacts" element={<Contacts />} />
-          <Route key={"ap09"} path="https://site.surkoff.com/blog" />
-          <Route key={"ap08"} path="*" element={<Navigate to="/"/>} />
-        </Routes>
+        <RouteErrorBoundary>
+          <Routes>
+            <Route key={"ap01"} path="/" element={<Home />} />
+            <Route key={"ap02"} path="/projects" element={<Projects />} />
+            <Route key={"ap03"} path="/cv" element={<CV key={'ap030'}/>} />
+            <Route key={"ap04"} path="/about" element={<About />} />
+            <Route key={"ap06"} path="/stack" element={<Stack />} />
+            <Route key={"ap07"} path="/contacts" element={<Contacts />} />
+            <Route key={"ap08"} path="*" element={<Navigate to="/"/>} />
+          </Routes>
+        </RouteErrorBoundary>
         <Footer />
       </div>
     </Router>
