@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Roman Surkov | Portfolio</title>
+  <script>
+    // GitHub Pages has no SPA rewrite rules, so a deep link such as /projects
+    // lands on this file. Send the browser to the app root and keep the
+    // requested path in the query; index.html reads it back and restores the
+    // original URL before React mounts.
+    (function () {
+      var path = window.location.pathname + window.location.search + window.location.hash;
+      window.location.replace("/?redirect=" + encodeURIComponent(path));
+    })();
+  </script>
+</head>
+
+<body></body>
+
+</html>
