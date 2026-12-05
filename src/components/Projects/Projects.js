@@ -3,17 +3,11 @@ import {Col, Container, Row} from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
 import defaultProjectsData from "../../data/projectsData.json";
+import {loadOptionalJson} from "../../data/optionalData";
 
 // todo Сделать всплывающее описание по нажатию или наведению
 function Projects() {
-    let projectsData  = defaultProjectsData; // Данные по умолчанию
-    // // Проверяем, существует ли файл с загруженными данными
-    try {
-        projectsData = require("../../data/fetchedProjects.json");
-    } catch (error) {
-        console.log("Using default local data");
-    }
-
+    const projectsData = loadOptionalJson("fetchedProjects.json", defaultProjectsData);
 
     return (
         <Container fluid className="project-section">
@@ -28,12 +22,11 @@ function Projects() {
 
                 <Row lg={3} sm={1} md={2} xs={1} style={{justifyContent: "center", paddingBottom: "10px"}}>
                     {projectsData && projectsData.length > 0 && projectsData.map((o, idx) =>
-                        <Col className="project-card">
+                        <Col className="project-card" key={`${o.name}_${idx}`}>
                             <ProjectCard
                                 imgPath={`/${o.image}`}
                                 title={o.name}
                                 description={o.description}
-                                technologies={o.technologies}
                                 links={o.links}
                             />
                         </Col>

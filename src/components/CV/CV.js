@@ -4,18 +4,12 @@ import {Container} from "react-bootstrap";
 import Particle from "../Particle";
 import {Social} from "../Social/Social";
 import { experienceData as defaultExpData } from "../../data/experienceData";
+import { loadOptionalJson } from "../../data/optionalData";
 import styles from './Cv.module.css';
 import {Summary} from "../../Summary";
 
 function CV() {
-    let experienceData  = defaultExpData; // Данные по умолчанию
-
-    // // Проверяем, существует ли файл с загруженными данными
-    try {
-        experienceData = require("../../data/fetchedWorkExperience.json");
-    } catch (error) {
-        console.log("Using default local data");
-    }
+    const experienceData = loadOptionalJson("fetchedWorkExperience.json", defaultExpData);
 
     function getDateDiffString(first, second) {
         // Определяем текущую дату как объект
@@ -54,9 +48,16 @@ function CV() {
                 </div>
                 <div className={styles.cvExperiencePeriodDiff}>{getDateDiffString(data.period.started, data.period.finished)}</div>
             </div>
-            {data.description.map((o, idx) => <p className={styles.cvDescription} key={`p${idx}`}>{o}</p>)}
+            {(data.description || []).map((o, idx) => <p className={styles.cvDescription} key={`p${idx}`}>{o}</p>)}
         </div>;
     }
+
+    // Optional blocks may be absent in the fallback data set.
+    const coreCompetencies = experienceData["core-competencies"] || [];
+    const experience = experienceData.experience || [];
+    const engineeringExperience = experienceData.engineering_experience || [];
+    const education = experienceData.education || [];
+    const certifications = experienceData.certifications || [];
 
     return (
         <Container fluid className="project-section" key={'p1230'}>
@@ -72,18 +73,18 @@ function CV() {
 
                 <h2 className={styles.cvTitle}>Core Competencies</h2>
                 <ul className={styles.cvCompetencies}>
-                    {experienceData["core-competencies"].map((o, idx) => <li key={`ccn_${o}_${idx}`}>{o.replaceAll("&nbsp;", " ")}</li>)}
+                    {coreCompetencies.map((o, idx) => <li key={`ccn_${o}_${idx}`}>{o.replace(/&nbsp;/g, " ")}</li>)}
                 </ul>
 
                 <h2 className={styles.cvTitle}>Professional experience</h2>
-                {experienceData.experience.map((data, idx) =>
+                {experience.map((data, idx) =>
                     getExperienceBlock(`ed_${data.position}_${idx}`, data, experienceData.companies))}
 
-                {experienceData.engineering_experience.map((data, idx) =>
+                {engineeringExperience.map((data, idx) =>
                     getExperienceBlock(`eed_${data.position}_${idx}`, data, experienceData.companies))}
 
-                <h2 className={styles.cvTitle}>Education</h2>\
-                {experienceData.education.map((data, idx) =>
+                <h2 className={styles.cvTitle}>Education</h2>
+                {education.map((data, idx) =>
                     <div key={`e_${data.date_start}_${data.date_end}_${idx}`}>
                         <div className={styles.educationHeader}>
                             <div className={styles.cvCompanyMinor}>{data.company}</div>
@@ -105,8 +106,8 @@ function CV() {
                 )}
 
                 <h2 className={styles.cvTitle}>Certifications</h2>
-                {experienceData.certifications.map((data, idx) =>
-                    <div key={`cer_${data.name.trim()}_${idx}`} className={styles.cvSummary}
+                {certifications.map((data, idx) =>
+                    <div key={`cer_${(data.name || "").trim()}_${idx}`} className={styles.cvSummary}
                          style={{paddingTop: "5px", paddingBottom: "5px"}}>
                         <strong>{data.company}, </strong><span>{data.name}, </span><span>{data.date ?? `${data.dateEnd} - ${data.dateStart}`}</span>
                     </div>

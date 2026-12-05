@@ -1,21 +1,15 @@
 import React from "react";
 import {Col, Container, Row} from "react-bootstrap";
 import {FaEnvelope, FaLinkedinIn} from "react-icons/fa";
+import {hasDownloadedCv} from "../data/optionalData";
 
 // todo сделать через медиасайз
 function Footer() {
-    let date = new Date();
-    let year = date.getFullYear();
+    const date = new Date();
+    const year = date.getFullYear();
 
-    let myCvLink = "/cv/Roman_Surkov_Cv.pdf";
-    // // Проверяем, существует ли файл с загруженными данными
-    try {
-        const file = require("../data/Roman_Surkov_CV_updated.pdf");
-        console.log("File has found: " + file)
-        myCvLink = "/cv/Roman_Surkov_CV_updated.pdf";
-    } catch (error) {
-        console.log("Using default local data");
-    }
+    // The downloaded CV is preferred, the committed one is the fallback.
+    const myCvLink = hasDownloadedCv() ? "/cv/Roman_Surkov_CV_updated.pdf" : "/cv/Roman_Surkov_Cv.pdf";
 
     return (
         <Container fluid className="footer">
@@ -54,6 +48,7 @@ function Footer() {
                                 href={myCvLink}
                                 download={"Roman_Surkov_CV.pdf"}
                                 target="_blank"
+                                rel="noreferrer"
                                 style={{color: "white", textDecoration: "none" }}
                             >
                                 CV

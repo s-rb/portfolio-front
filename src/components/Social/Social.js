@@ -3,17 +3,10 @@ import { AiFillGithub } from "react-icons/ai";
 import { SiLeetcode } from "react-icons/si";
 import React from "react";
 import cvStyle from "../CV/Cv.module.css";
+import {hasDownloadedCv} from "../../data/optionalData";
 
 export const Social = (props) => {
-    let myCvLink = "/cv/Roman_Surkov_Cv.pdf";
-    // // Проверяем, существует ли файл с загруженными данными
-    try {
-        const file = require("../../data/Roman_Surkov_CV_updated.pdf");
-        console.log("File has found: " + file)
-        myCvLink = "/cv/Roman_Surkov_CV_updated.pdf";
-    } catch (error) {
-        console.log("Using default local data");
-    }
+    const myCvLink = hasDownloadedCv() ? "/cv/Roman_Surkov_CV_updated.pdf" : "/cv/Roman_Surkov_Cv.pdf";
 
     const iconsClassName = `${props.iconsStyle ? cvStyle[props.iconsStyle] : "icon-colour home-social-icons"}`;
 
@@ -68,6 +61,7 @@ export const Social = (props) => {
                     href={myCvLink}
                     download={"Roman_Surkov_CV.pdf"}
                     target="_blank"
+                    rel="noreferrer"
                     className={iconsClassName}
                     key={'as42'}
                     style={{textDecoration: "none" }}

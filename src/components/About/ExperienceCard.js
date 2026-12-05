@@ -2,18 +2,15 @@ import React from "react";
 import Card from "react-bootstrap/Card";
 import { TimeLine } from "./TimeLine";
 import { experienceData as defaultExpData } from "../../data/experienceData";
+import { loadOptionalJson } from "../../data/optionalData";
 
 function ExperienceCard() {
-    let experienceData = defaultExpData; // Данные по умолчанию
+    const experienceData = loadOptionalJson("fetchedWorkExperience.json", defaultExpData);
 
-    // // Проверяем, существует ли файл с загруженными данными
-    try {
-        experienceData = require("../../data/fetchedWorkExperience.json");
-    } catch (error) {
-        console.log("Using default local data");
-    }
-
-    const expData = [].concat(...experienceData.experience, ...experienceData.engineering_experience);
+    const expData = [].concat(
+        ...(experienceData.experience || []),
+        ...(experienceData.engineering_experience || [])
+    );
 
     return (
         <Card className="quote-card-view">
