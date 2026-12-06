@@ -114,6 +114,21 @@ button:focus {
     font-size: 1rem;
 }
 
+/* The GitHub calendar draws a fixed-width SVG (~1055px) and does not shrink it
+   itself, so narrow screens used to cut it off. Scale the whole widget down to
+   the available width instead; it stays crisp because it is vector. */
+.github-calendar-wrapper {
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.github-calendar-wrapper svg {
+    max-width: 100%;
+    height: auto;
+}
+
 .navbar {
     position: fixed !important;
     transition: all 0.3s ease-out 0s !important;
@@ -437,6 +452,9 @@ button:focus {
     width: 400px !important;
     max-width: 70%;
     text-align: right;
+    /* Bootstrap 5.3 sets .card color to var(--bs-body-color), a dark grey,
+       while 5.1 used #fff. Without this the text blends into the card. */
+    color: white !important;
 }
 
 .timeline-item-content::after {
@@ -588,9 +606,12 @@ button:focus {
         left: calc(-3rem + 9px);
     }
 
+    /* On mobile every item sits to the right of the line, so the odd item's
+       circle must use the same offset. Base rules now come before the media
+       queries, so this value wins unless it matches. */
     .timeline-item:nth-child(odd) .timeline-item-content .circle {
         right: auto;
-        left: 3rem;
+        left: calc(-3rem + 9px);
     }
 
     .timeline-period {
@@ -996,10 +1017,18 @@ button:focus {
     border: 2.2px solid var(--main-color) !important;
 }
 
-.tech-icons svg,
-.tech-icons img {
+.tech-icons svg {
     filter: brightness(100%) saturate(0%) !important;
     stroke-width: revert-layer;
+    height: 1em;
+    width: 1em;
+}
+
+/* Icons are loaded with <img>, so they live in a separate SVG document where
+   currentColor falls back to black and is never inherited from the page.
+   Desaturate and invert them to the white the inline SVGs used to be. */
+.tech-icons img {
+    filter: brightness(0) invert(1) !important;
     height: 1em;
     width: 1em;
 }

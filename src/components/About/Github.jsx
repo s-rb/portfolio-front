@@ -28,13 +28,22 @@ function Github() {
         How Much I <strong className="blue">Code</strong>
       </h1>
       <CalendarErrorBoundary>
-        <GitHubCalendar
-          username="s-rb"
-          blockSize={15}
-          blockMargin={5}
-          color="#4169e1"
-          fontSize={16}
-        />
+        {/* The calendar renders a fixed-width SVG (about 1055px), so on narrow
+            screens it was cut off instead of shrinking. The wrapper scales it. */}
+        <div className="github-calendar-wrapper">
+          <GitHubCalendar
+            username="s-rb"
+            blockSize={15}
+            blockMargin={5}
+            // v5 dropped the color prop: colors come from a theme. Two colors,
+            // the zero and the maximum level, are expanded into a white-to-blue scale.
+            theme={{
+              light: ["#ebedf0", "#4169e1"],
+              dark: ["#ebedf0", "#4169e1"],
+            }}
+            fontSize={16}
+          />
+        </div>
       </CalendarErrorBoundary>
     </Row>
   );
