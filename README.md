@@ -65,9 +65,18 @@ npm run build
 
 ## Деплой
 
-`npm run deploy` собирает проект и публикует `build/` на GitHub Pages.
-`public/404.html` сохраняет работу прямых ссылок (`/projects`, `/cv`) на
-статическом хостинге без rewrite-правил.
+`surkoff.com` раздаётся nginx с сервера texas из `/var/www/surkoff.com/html`,
+GitHub Pages для этого домена не используется. Скрипт деплоя живёт в
+`infra/servers/texas`, подробности в
+[`DEPLOY-PORTFOLIO.md`](../infra/servers/texas/DEPLOY-PORTFOLIO.md).
+
+Схема: cron на сервере раз в 5 минут проверяет `origin/main`, при новом коммите
+собирает проект и публикует `build/`. Пуш в репозиторий - единственное, что нужно
+сделать руками.
+
+`public/404.html` и `public/CNAME` относятся к GitHub Pages и в текущем
+хостинге не участвуют. Для SPA-роутинга на nginx нужно `try_files $uri $uri/
+/index.html` в `nginx-static/conf.d/default.conf`.
 
 ## Структура
 
