@@ -3,45 +3,9 @@ import {Col, Row} from "react-bootstrap";
 import Container from "react-bootstrap/Container";
 import {techStackData} from "../../data/resumeData";
 
-const isSVG = (icon) => {
-    return icon && icon.endsWith('.svg');
-};
-
-const InlineSVG = ({ src }) => {
-    const [svgContent, setSvgContent] = React.useState('');
-
-    React.useEffect(() => {
-        let isMounted = true;
-
-        const fetchSVG = async () => {
-            try {
-                const response = await fetch(src);
-                if (response.ok) {
-                    const text = await response.text();
-                    if (isMounted) setSvgContent(text);
-                } else {
-                    console.error('Failed to fetch SVG:', response.statusText);
-                }
-            } catch (error) {
-                console.error('Error fetching SVG:', error);
-            }
-        };
-
-        fetchSVG();
-
-        return () => {
-            isMounted = false;
-        };
-    }, [src]);
-
-    return (
-        <div
-            className="tech-icon-svg"
-            dangerouslySetInnerHTML={{ __html: svgContent }}
-        />
-    );
-};
-
+// Иконки лежат локально в public/assets/images/icons и скачиваются один раз при
+// сборке через npm run fetch-data. Здесь обычный <img>: браузер кэширует файл,
+// нет запросов из JS и нет dangerouslySetInnerHTML с чужим SVG.
 const TechStackSection = ({title, items}) => {
     const visibleItems = (items || []).filter((o) => o?.title && o?.icon);
 
@@ -51,9 +15,13 @@ const TechStackSection = ({title, items}) => {
             <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
                 {visibleItems.map((o, idx) =>
                     <Col key={idx} xs={4} md={2} className="tech-icons">
-                        {isSVG(o.icon)
-                            ? <InlineSVG src={`/assets/images/icons/${o.icon}`} />
-                            : <img alt={`${o.title}-icon`} src={`/assets/images/icons/${o.icon}`} style={{ width: '1em', height: '1em' }} />}
+                        <img
+                            alt={`${o.title}-icon`}
+                            src={`/assets/images/icons/${o.icon}`}
+                            title={o.title}
+                            loading="lazy"
+                            decoding="async"
+                        />
                         <p className="tech-icon-text">{o.title}</p>
                     </Col>
                 )}

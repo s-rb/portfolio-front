@@ -116,7 +116,12 @@ async function main() {
     await syncDataFile(DATA_FILES[3]);
     await syncDataFile(DATA_FILES[4]);
 
-    const projectImages = (projects || []).map((p) => p.image && path.basename(p.image));
+    // Screenshots are prepared in the source repository as WebP, so the site
+    // stores the smaller file and never converts images at build time.
+    const projectImages = (projects || []).flatMap((p) => {
+        const name = p.image && path.basename(p.image);
+        return name ? [name, name.replace(/\.png$/, ".webp")] : [];
+    });
     await syncAssets(projectImages, PROJECTS_DIR, "assets/images/projects");
 
     const stack = techStack || {};
