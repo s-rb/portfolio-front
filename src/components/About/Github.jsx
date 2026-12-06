@@ -1,5 +1,6 @@
 import React from "react";
-import GitHubCalendar from "react-github-calendar";
+import {GitHubCalendar} from "react-github-calendar";
+import "react-github-calendar/tooltips.css";
 import {Row} from "react-bootstrap";
 
 // The calendar is fetched from a third-party API. If it fails, keep the layout

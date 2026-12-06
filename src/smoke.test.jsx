@@ -1,4 +1,5 @@
 import React from "react";
+import {vi} from "vitest";
 import {render, screen} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import App from "./App";
@@ -9,9 +10,21 @@ import About from "./components/About/About";
 import Navbar from "./components/Navbar";
 import ErrorBoundary from "./components/ErrorBoundary";
 
-jest.mock("react-tsparticles", () => () => null);
-jest.mock("react-github-calendar", () => () => null);
-jest.mock("typewriter-effect", () => () => null);
+// Тяжёлые и сетевые компоненты подменяются, чтобы тесты не зависели от canvas
+// и внешних API.
+vi.mock("@tsparticles/react", () => ({
+    __esModule: true,
+    default: () => null,
+    ParticlesProvider: ({children}) => children,
+}));
+vi.mock("react-github-calendar", () => ({
+    __esModule: true,
+    GitHubCalendar: () => null,
+}));
+vi.mock("typewriter-effect", () => ({
+    __esModule: true,
+    default: () => null,
+}));
 
 test("app renders", () => {
     render(<App/>);
@@ -53,7 +66,7 @@ test("error boundary shows fallback instead of crashing", () => {
     const Boom = () => {
         throw new Error("boom");
     };
-    const spy = jest.spyOn(console, "error").mockImplementation(() => {});
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     render(<ErrorBoundary><Boom/></ErrorBoundary>);
     expect(screen.getByText(/Something went wrong/i)).toBeInTheDocument();
     spy.mockRestore();

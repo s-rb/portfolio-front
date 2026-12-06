@@ -1,22 +1,43 @@
 # portfolio-front
 
-Личный сайт-портфолио на React (Create React App), публикуется на surkoff.com.
+Личный сайт-портфолио на React (Vite), публикуется на surkoff.com.
 Соседний сайт на Jekyll живёт в `s-rb/site` и публикуется на site.surkoff.com.
 
 ## Стек
 
-- React 17, react-scripts 5
-- react-bootstrap 2, bootstrap 5
-- react-router-dom 6
+- React 18.3, Vite 6
+- react-bootstrap 2.10, bootstrap 5.3
+- react-router-dom 7
+- tsParticles 4 (`@tsparticles/react` + `slim`)
+- Vitest 4 для тестов, ESLint 9 для проверки кода
+
+Миграция с Create React App и React 17 сделана в ветке `chore/vite-react18`.
+Причины: CRA не развивается, `react-scripts` тянул десятки уязвимостей, а
+ESM-пакеты вроде `@tsparticles/react` с ним не собирались.
 
 ## Локальная разработка
 
+Требуется Node 20.19 или новее. Node 18 не поддерживается: он снят с
+поддержки, а Vitest 4 на нём не запускается. На сервере сборки стоит Node 22,
+CI тоже использует 20+.
+
 - `npm install` - установка зависимостей; postinstall патчит устаревшее
-  CSS-свойство в bootstrap, иначе сборка падает на предупреждении autoprefixer
-- `npm start` - dev-сервер на http://localhost:3000
-- `npm test` - тесты (smoke-набор в `src/smoke.test.js`)
+  CSS-свойство в bootstrap
+- `npm start` - dev-сервер Vite на http://localhost:5173
+- `npm test` - тесты один раз (Vitest)
+- `npm run test:watch` - тесты в режиме наблюдения
+- `npm run lint` - ESLint, падает на предупреждениях
 - `npm run build` - production-сборка в `build/`
+- `npm run preview` - локальный просмотр собранной версии
 - `npm run fetch-data` - обновить данные из репозитория-источника
+
+Сборка занимает около 2 секунд вместо 2 минут на CRA. Шаблон страницы лежит в
+`index.html` в корне, а не в `public/`: так требует Vite. Компоненты с JSX
+имеют расширение `.jsx`, файлы без разметки остаются `.js`.
+
+Скрипты сборки (`src/scripts/fetchData.cjs`, `scripts/patch-bootstrap-css.cjs`)
+написаны на CommonJS и поэтому имеют расширение `.cjs`: в проекте включён
+`"type": "module"`.
 
 ## Откуда берутся данные
 
@@ -39,7 +60,7 @@
 
 ### Как обновляются данные
 
-`src/scripts/fetchData.js` скачивает файлы через `raw.githubusercontent.com`.
+`src/scripts/fetchData.cjs` скачивает файлы через `raw.githubusercontent.com`.
 GitHub API и токен не нужны, поэтому нет ограничения на число запросов.
 Список иконок и скриншотов берётся из самих YAML, новый пункт в данных не
 требует правок здесь.
@@ -85,7 +106,7 @@ src/
   components/     страницы и общие блоки
   data/           resumeData.js - точка доступа, fetched*.json - снапшоты данных
   scripts/        fetchData.js - скачивание данных
-scripts/          утилиты сборки (патч bootstrap, оптимизация картинок)
+scripts/          утилиты сборки (патч bootstrap)
 public/           404.html, CNAME, ассеты и PDF
 ```
 
