@@ -106,13 +106,17 @@ GitHub Pages для этого домена не используется. Ск�
 src/
   components/     страницы и общие блоки
   data/           resumeData.js - точка доступа, fetched*.json - снапшоты данных
-  scripts/        fetchData.js - скачивание данных
+  scripts/        fetchData.cjs - скачивание данных
 scripts/          утилиты сборки (патч bootstrap)
-public/           404.html, CNAME, ассеты и PDF
+public/           404.html, ассеты и PDF
+index.html        шаблон страницы (корень проекта, требование Vite)
+vite.config.js    конфиг сборки и тестов
 ```
 
 ## Известные ограничения
 
-- React 17 и react-scripts 5 не поддерживаются, миграция планируется.
-- Часть зависимостей не используется (`@react-pdf/renderer`, `react-pdf`).
-- На мобильных адаптив таймлайна требует визуальной проверки.
+- Оффлайн-сборка возможна, но `npm start` и `npm run build` сначала обновляют
+  данные из `s-rb/s-rb`; без сети сработает fallback на закоммиченные снапшоты.
+- Адаптив таймлайна на очень узких экранах (<400px) стоит проверить глазами.
+- Прямые ссылки работают только при настроенном SPA-fallback на nginx
+  (см. `infra/servers/texas/DEPLOY-PORTFOLIO.md`).
