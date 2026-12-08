@@ -87,18 +87,29 @@ npm run build
 
 ## Деплой
 
-`surkoff.com` раздаётся nginx с сервера texas из `/var/www/surkoff.com/html`,
-GitHub Pages для этого домена не используется. Скрипт деплоя живёт в
-`infra/servers/texas`, подробности в
-[`DEPLOY-PORTFOLIO.md`](../infra/servers/texas/DEPLOY-PORTFOLIO.md).
+Сайт — обычная статика (SPA на Vite): после `npm run build` содержимое `dist/`
+раздаётся любым веб-сервером (nginx, Caddy, GitHub Pages и т.п.). Готовый `dist/`
+можно положить в каталог веб-сервера или задеплоить на статический хостинг.
 
-Схема: cron на сервере раз в 5 минут проверяет `origin/main`, при новом коммите
-собирает проект и публикует `build/`. Пуш в репозиторий - единственное, что нужно
-сделать руками.
+Минимальный пример для nginx (SPA-роутинг, чтобы прямые ссылки не давали 404):
 
-`public/404.html` и `public/CNAME` относятся к GitHub Pages и в текущем
-хостинге не участвуют. Для SPA-роутинга на nginx нужно `try_files $uri $uri/
-/index.html` в `nginx-static/conf.d/default.conf`.
+```nginx
+server {
+    listen 80;
+    root /var/www/example.com/html;
+    index index.html;
+
+    location ~* \.(?:js|mjs|css|map|png|jpe?g|gif|svg|ico|webp|avif|woff2?|pdf)$ {
+        try_files $uri =404;
+    }
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+`public/404.html` и `public/CNAME` относятся к GitHub Pages и нужны только при
+хостинге на GitHub Pages.
 
 ## Структура
 
@@ -118,5 +129,5 @@ vite.config.js    конфиг сборки и тестов
 - Оффлайн-сборка возможна, но `npm start` и `npm run build` сначала обновляют
   данные из `s-rb/s-rb`; без сети сработает fallback на закоммиченные снапшоты.
 - Адаптив таймлайна на очень узких экранах (<400px) стоит проверить глазами.
-- Прямые ссылки работают только при настроенном SPA-fallback на nginx
-  (см. `infra/servers/texas/DEPLOY-PORTFOLIO.md`).
+- Прямые ссылки работают только при настроенном на веб-сервере SPA-fallback
+  (`try_files $uri $uri/ /index.html`).
